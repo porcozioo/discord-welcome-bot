@@ -20,7 +20,7 @@ async def on_member_join(member):
     message = f"""
 🚨 NUOVA RECLUTA IDENTIFICATA
 
-BENVENUTO PALLA DI MERDA {member.mention}
+BENVENUTO PALLA DI LARDO {member.mention}
 
 Hai appena messo piede nel Discord degli ITA, Warden Loyalist (Server Able).
 
