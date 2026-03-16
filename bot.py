@@ -50,4 +50,4 @@ Thank you and welcome to the server.
 
     await channel.send(message)
 
-bot.run(os.getevn("TOKEN"))
+bot.run(os.getenv("TOKEN"))
