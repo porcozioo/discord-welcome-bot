@@ -2,52 +2,61 @@ import os
 import discord
 from discord.ext import commands
 
+# Intents
 intents = discord.Intents.default()
 intents.members = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 
-CHANNEL_ID = 802996529693720627
+# ID CANALI
+WELCOME_CHANNEL = 802996529693720627
+PRESENTAZIONI_CHANNEL = 821129470668308482
+GET_VERIFIED_CHANNEL = 1316438524760821840
+
 
 @bot.event
 async def on_ready():
     print(f"Bot connesso come {bot.user}")
 
+
 @bot.event
 async def on_member_join(member):
-    channel = bot.get_channel(CHANNEL_ID)
+    channel = bot.get_channel(WELCOME_CHANNEL)
+
+    if channel is None:
+        print("Canale welcome non trovato!")
+        return
 
     message = f"""
-🚨 NUOVA RECLUTA IDENTIFICATA
+🚨 **NUOVA RECLUTA IDENTIFICATA**
 
-BENVENUTO PALLA DI LARDO {member.mention}
+Benvenuto {member.mention}!
 
-Hai appena messo piede nel Discord degli ITA, Warden Loyalist (Server Able).
+🪖 **Vuoi combattere per i Warden?**
+Presentati subito qui:
+→ <#{PRESENTAZIONI_CHANNEL}>
 
-SE SEI UN SOLDATO ITALIANO:
-vai immediatamente nel canale #presentazioni e fatti conoscere.
-Altrimenti vai a ciucciarti il dito nei colonial!
-
-SE SEI UN AMBASCIATORE DI UN ALTRO CLAN WARDEN:
-procedi alla verifica nel canale #get-verified.
-
-Adesso fila a fare il tuo dovere, recluta.
-
+🌐 **Se sei un ambasciatore di un altro clan Warden:**
+Procedi alla verifica:
+→ <#{GET_VERIFIED_CHANNEL}>
 
 ────────────────────
 
+🇬🇧 **ENGLISH**
 
 Welcome {member.mention}!
 
-This Discord is dedicated to ITA Warden Loyalists on Able server.
+This Discord is dedicated to **ITA Warden Loyalists (Able Server)**.
 
-If you are an Italian player, please introduce yourself in #presentazioni.
+• Italian player? Introduce yourself:
+→ <#{PRESENTAZIONI_CHANNEL}>
 
-If you are an ambassador from another Warden clan, please proceed with verification in #get-verified.
-
-Thank you and welcome to the server.
+• Clan ambassador? Get verified here:
+→ <#{GET_VERIFIED_CHANNEL}>
 """
 
     await channel.send(message)
 
+
+# AVVIO BOT (token da Railway)
 bot.run(os.getenv("TOKEN"))
